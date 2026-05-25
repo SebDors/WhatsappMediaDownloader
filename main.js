@@ -1,4 +1,5 @@
 const { Client } = require('whatsapp-web.js');
+const qrcode = require('qrcode-terminal');
 
 // Create a new client instance
 const client = new Client();
@@ -10,7 +11,7 @@ client.once('ready', () => {
 
 // When the client received QR-Code
 client.on('qr', (qr) => {
-    console.log('QR RECEIVED', qr);
+    qrcode.generate(qr, {small: true});
 });
 
 // Start your client
