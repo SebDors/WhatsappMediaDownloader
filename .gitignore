@@ -144,3 +144,5 @@ vite.config.ts.timestamp-*
 
 # wwebjs files
 .wwebjs_cache
+.wwebjs_auth
+data_auth

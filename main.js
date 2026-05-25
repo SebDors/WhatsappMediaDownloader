@@ -1,8 +1,13 @@
-const { Client } = require('whatsapp-web.js');
+require('dotenv').config();
+const { Client, LocalAuth } = require('whatsapp-web.js');
 const qrcode = require('qrcode-terminal');
 
 // Create a new client instance
-const client = new Client();
+const client = new Client({
+    authStrategy: new LocalAuth({
+        dataPath: process.env.AUTH_PATH
+    })
+});
 
 // When the client is ready, run this code (only once)
 client.once('ready', () => {
