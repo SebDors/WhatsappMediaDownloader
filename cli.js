@@ -1,5 +1,5 @@
 import { intro, outro, text, select, isCancel, cancel } from "@clack/prompts";
-import fetchLatestChatsNames from "./functions.js";
+import fetchLatestChatsNames from "./functionsAPI.js";
 
 async function mainCLI() {
   intro(`Hi! Welcome to the Whatsapp media downloader.`);
