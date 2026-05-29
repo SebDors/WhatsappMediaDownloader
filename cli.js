@@ -14,7 +14,8 @@ async function mainCLI() {
 
   switch (choice) {
     case "importChats":
-      const senders = await fetchLatestChatsNames(5);
+      const numberOfChats = await getNumberOfChats();
+      const senders = await fetchLatestChatsNames(numberOfChats);
       const sender = await chooseSender(senders);
       console.log("You have chosen to import messages from", sender);
       break;

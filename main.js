@@ -14,6 +14,7 @@ const client = new Client({
 
 // When the client is ready, run this code (only once)
 client.once("ready", async () => {
+  console.clear();
   console.log("Client is ready!");
   mainCLI();
 });
