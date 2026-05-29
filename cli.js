@@ -17,7 +17,9 @@ async function mainCLI() {
       const numberOfChats = await getNumberOfChats();
       const senders = await fetchLatestChatsNames(numberOfChats);
       const sender = await chooseSender(senders);
-      console.log("You have chosen to import messages from", sender);
+      if (sender !== undefined) {
+        console.log("You have chosen to import messages from", sender);
+      }
       break;
     case "Exit":
       outro(`Good bye and thanks for using!`);
@@ -46,8 +48,8 @@ async function chooseSender(senders) {
     cancel("Cancellation. Good bye and thanks for using!");
     process.exit(0);
   } else if (senderId === "goBack") {
-    console.clear();
     mainCLI();
+    return undefined;
   }
   return sender;
 }
