@@ -9,13 +9,13 @@ async function fetchLatestChats(n) {
   return chatNames;
 }
 
-async function fetchMessagesFromChatId(chatId, numberoF) {
+async function fetchMessagesFromChatId(chatId, numberOfMessages) {
   const chat = await client.getChatById(chatId);
-  const messages = await chat.fetchMessages({ limit: 3 });
-  messages.forEach((message) => {
-    console.log(message.body);
+  const messages = await chat.fetchMessages({
+    limit: numberOfMessages,
+    fromMe: false,
   });
-  return undefined;
+  return messages;
 }
 
 export { fetchLatestChats, fetchMessagesFromChatId };

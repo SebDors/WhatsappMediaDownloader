@@ -14,11 +14,26 @@ async function mainCLI() {
 
   switch (choice) {
     case "importChats":
-      const numberOfChats = await getNumberOfChats();
+      const numberOfChats = await getNumber("chats");
       const senders = await fetchLatestChats(numberOfChats);
-      const sender = await chooseSender(senders);
-      if (sender !== undefined) {
-        const messages = await fetchMessagesFromChatId(sender);
+      const { senderId, senderName } = await chooseSender(senders);
+      if (senderId !== undefined) {
+        const numberOfMessages = await getNumber("messages");
+        const messages = await fetchMessagesFromChatId(
+          senderId,
+          numberOfMessages,
+        );
+        console.log(
+          "Here are the " +
+            numberOfMessages +
+            " latest messages from " +
+            senderName +
+            ":" +
+            "\n",
+        );
+        messages.forEach((message) => {
+          console.log(message.body);
+        });
       }
       break;
     case "Exit":
@@ -51,13 +66,15 @@ async function chooseSender(senders) {
     mainCLI();
     return undefined;
   } else {
-    return senderId;
+    const senderName = senders.find((s) => s[1] === senderId)[0];
+    return { senderId, senderName };
   }
 }
 
-async function getNumberOfChats() {
+async function getNumber(typeRequested) {
+  const textRequest = "How many " + typeRequested + " do you want to import ?";
   const numberOfChats = await text({
-    message: "How many chats do you want to import ?",
+    message: textRequest,
     placeholder: "Enter a number",
     validate(value) {
       if (value.length === 0) return `Value is required!`;
