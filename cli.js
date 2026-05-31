@@ -1,5 +1,5 @@
 import { intro, outro, text, select, isCancel, cancel } from "@clack/prompts";
-import fetchLatestChatsNames from "./functionsAPI.js";
+import { fetchLatestChats, fetchMessagesFromChatId } from "./functionsAPI.js";
 
 async function mainCLI() {
   intro(`Hi! Welcome to the Whatsapp media downloader.`);
@@ -15,10 +15,10 @@ async function mainCLI() {
   switch (choice) {
     case "importChats":
       const numberOfChats = await getNumberOfChats();
-      const senders = await fetchLatestChatsNames(numberOfChats);
+      const senders = await fetchLatestChats(numberOfChats);
       const sender = await chooseSender(senders);
       if (sender !== undefined) {
-        console.log("You have chosen to import messages from", sender);
+        const messages = await fetchMessagesFromChatId(sender);
       }
       break;
     case "Exit":
@@ -50,8 +50,9 @@ async function chooseSender(senders) {
   } else if (senderId === "goBack") {
     mainCLI();
     return undefined;
+  } else {
+    return senderId;
   }
-  return sender;
 }
 
 async function getNumberOfChats() {
